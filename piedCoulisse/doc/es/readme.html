@@ -33,6 +33,12 @@ Keyboard».</li>
 «21,99 milímetros». No se escribe nada en la ventana activa, tanto en un
 campo de edición como en modo exploración en una página web.</p>
 
+<p>La unidad anunciada es la elegida en el calibre con el botón UNIT:
+milímetros o pulgadas. El calibre solo envía el número; el complemento reconoce
+la unidad por el número de decimales: dos para los milímetros, cuatro para las
+pulgadas («0,8655 pulgadas»). El botón UNIT recorre tres posiciones: milímetros,
+pulgadas y una segunda pantalla en pulgadas que envía el mismo valor.</p>
+
 <h2>Si la medida no llega</h2>
 <ul>
 <li><strong>La pantalla del calibre está apagada</strong> (botón ON/OFF): el
@@ -47,7 +53,18 @@ interrupción de un minuto (Bluetooth del ordenador apagado, suspensión, calibr
 fuera de alcance) requiere este gesto.</li>
 <li><strong>El calibre se apaga o se desconecta solo</strong>: la pila se está
 agotando y hay que cambiarla.</li>
+<li><strong>NVDA dice sin parar «conectado» y «desconectado»</strong>: véase
+más abajo «Usar el calibre con otro dispositivo».</li>
 </ul>
+
+<h2>Usar el calibre con otro dispositivo</h2>
+<p>Después de emparejar el calibre con otro dispositivo (teléfono, otro
+ordenador), la reconexión con el primero puede fallar: NVDA dice sin parar
+«conectado» y «desconectado», o las medidas ya no llegan. Apagar el Bluetooth del
+otro dispositivo y mantener pulsado DATA unos 5 segundos. Si no basta, lo más
+seguro es volver a emparejar: en los ajustes Bluetooth de Windows, quitar
+«Bluetooth Keyboard» y añadirlo de nuevo. El mismo remedio sirve en un teléfono:
+«Omitir dispositivo» y emparejar.</p>
 
 <h2>Apagado, Bluetooth y pila</h2>
 <p>El calibre no se apaga solo. iGaging indica un apagado tras 5 minutos sin
@@ -72,10 +89,16 @@ mordazas cerradas; si hace falta, pulsar brevemente ORIGIN.</p>
 
 <p>El nivel de pila se puede anunciar con una orden que no tiene atajo por
 defecto: para usarla, asignarle un gesto en Preferencias, Gestos de entrada,
-categoría «Calibre», «Anunciar el nivel de pila del calibre». Con el calibre conectado, el
-nivel está al día, por ejemplo «Pila del calibre 96 por ciento». Desconectado,
+categoría «Calibre», «Anunciar el nivel de pila del calibre». Con el calibre conectado,
+NVDA dice por ejemplo «Pila del calibre 96 por ciento». Desconectado,
 NVDA da el último nivel conocido: «Calibre desconectado, último nivel de pila
 conocido 96 por ciento».</p>
+
+<p>Este nivel es solo una estimación aproximada, hecha por el calibre a partir de
+la tensión de su pila de botón (CR2032). Varía de una lectura a otra (61 % y
+después 100 % vistos con una pila nueva), y Windows no lo lee a menudo. La mejor
+señal de una pila que se agota: el calibre se desconecta solo, cada vez más a
+menudo, y el símbolo de la pila parpadea en su pantalla.</p>
 
 <h2>Opciones</h2>
 <p>Menú de NVDA, Preferencias, Opciones, categoría «Calibre»:</p>
@@ -121,7 +144,7 @@ se convierten en &amp;, é, &quot;…). En ese caso, cambiar el idioma de
 entrada a inglés (en Windows: Windows+Espacio).</p>
 
 <h2>Autores y contacto</h2>
-<p>seb-naudet y Claude Code (Anthropic), octubre de 2026. Versión 1.5.0, NVDA 2023.1 o posterior.
+<p>seb-naudet y Claude Code (Anthropic), octubre a diciembre de 2026. Versión 1.5.1, NVDA 2023.1 o posterior.
 Licencia: GNU GPL versión 2. Código fuente: <a href="https://github.com/seb-naudet/igaging-caliper">https://github.com/seb-naudet/igaging-caliper</a>.
 Preguntas, comentarios: <a href="mailto:binaural.bourbonnais@gmail.com">binaural.bourbonnais@gmail.com</a>.</p>
 </body>

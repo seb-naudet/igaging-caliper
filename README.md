@@ -8,6 +8,7 @@ it types F24, a space and the measurement. This add-on catches those keys
 everywhere (even in browse mode), so nothing is typed into the active window,
 and NVDA speaks the measurement instead, for example "21.99 millimeters".
 
+- The unit follows the UNIT button of the caliper: millimeters or inches.
 - Measurements can be saved to a text file and copied to the clipboard.
 - NVDA announces when the caliper connects and disconnects.
 - A command (no default gesture) reports the caliper battery level.
@@ -23,6 +24,14 @@ Download `igaging-caliper.nvda-addon` from the
 open it (press Enter on it in File Explorer), confirm, then restart NVDA.
 Pair the caliper in Windows: Settings, Bluetooth & devices, Add device,
 Bluetooth, choose "Bluetooth Keyboard".
+
+## Using the caliper with another device
+
+After pairing the caliper with another device (phone, other computer),
+reconnecting to the first one may go wrong: NVDA keeps saying "connected" then
+"disconnected", or measurements no longer arrive. Turn off Bluetooth on the
+other device, then hold DATA for about 5 seconds. If that is not enough, remove
+"Bluetooth Keyboard" from the Bluetooth settings, then pair it again.
 
 ## Going back to keyboard mode
 

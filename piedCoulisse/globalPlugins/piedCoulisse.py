@@ -20,6 +20,8 @@
 # 06/11 (v1.5.0) : commande sans geste par défaut pour dire le niveau de pile.
 # 09/11 : plus d'âge du relevé (la date de Windows est celle du dernier
 # changement de niveau, donc trompeuse) ; pied déconnecté, « dernière valeur connue ».
+# 24/12 (v1.5.1) : pied réglé en pouces, la mesure était dite en millimètres. Le pied
+# n'envoie pas l'unité ; elle est reconnue au nombre de décimales.
 
 import os
 import re
@@ -97,7 +99,11 @@ def en_mots(texte):
     if not m:
         return texte, None, None
     nombre = m.group().replace(",", ".")
-    pouces = texte[m.end():].strip().lower().startswith(("in", '"'))
+    # Le pied n'envoie pas l'unité, mais sa résolution la donne : 0,01 mm, donc deux
+    # décimales, ou 0,0005 pouce, donc quatre.
+    suite = texte[m.end():].strip().lower()
+    decimales = len(nombre.partition(".")[2])
+    pouces = suite.startswith(("in", '"')) or (decimales > 2 and not suite.startswith("mm"))
     unite = "in" if pouces else "mm"
     valeur = float(nombre)
     if valeur == 0:

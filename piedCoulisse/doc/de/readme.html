@@ -33,6 +33,12 @@ Geräte, Gerät hinzufügen, Bluetooth, „Bluetooth Keyboard“ wählen.</li>
 „21,99 Millimeter“. Im aktiven Fenster wird nichts geschrieben, egal ob man
 sich in einem Eingabefeld oder im Lesemodus auf einer Webseite befindet.</p>
 
+<p>Angesagt wird die Einheit, die am Messschieber mit der Taste UNIT gewählt
+ist: Millimeter oder Zoll. Der Messschieber sendet nur die Zahl; die Erweiterung
+erkennt die Einheit an der Zahl der Nachkommastellen: zwei bei Millimetern, vier
+bei Zoll („0,8655 Zoll“). Die Taste UNIT wechselt zwischen drei Stellungen:
+Millimeter, Zoll und eine zweite Zollanzeige, die denselben Wert sendet.</p>
+
 <h2>Wenn der Messwert nicht ankommt</h2>
 <ul>
 <li><strong>Die Anzeige des Messschiebers ist aus</strong> (Taste ON/OFF):
@@ -49,7 +55,19 @@ ausgeschaltet, Energiesparmodus, Messschieber außer Reichweite) erfordert diese
 Geste.</li>
 <li><strong>Der Messschieber schaltet sich von selbst aus oder trennt die
 Verbindung</strong>: Die Batterie wird schwach und muss gewechselt werden.</li>
+<li><strong>NVDA sagt ständig abwechselnd „verbunden“ und „getrennt“</strong>:
+siehe unten „Den Messschieber mit einem anderen Gerät verwenden“.</li>
 </ul>
+
+<h2>Den Messschieber mit einem anderen Gerät verwenden</h2>
+<p>Nachdem der Messschieber mit einem anderen Gerät (Telefon, anderer Computer)
+gekoppelt wurde, kann die Wiederverbindung mit dem ersten schiefgehen: NVDA sagt
+ständig abwechselnd „verbunden“ und „getrennt“, oder es kommen keine Messwerte
+mehr an. Bluetooth am anderen Gerät ausschalten, dann DATA etwa 5 Sekunden
+gedrückt halten. Reicht das nicht, ist eine neue Kopplung am sichersten: in den
+Bluetooth-Einstellungen von Windows „Bluetooth Keyboard“ entfernen und wieder
+hinzufügen. Dasselbe hilft am Telefon: „Dieses Gerät ignorieren“, dann neu
+koppeln.</p>
 
 <h2>Ausschalten, Bluetooth und Batterie</h2>
 <p>Der Messschieber schaltet sich nicht von selbst aus. iGaging gibt eine
@@ -77,10 +95,17 @@ geschlossenen Messschenkeln prüfen; bei Bedarf kurz ORIGIN drücken.</p>
 <p>Der Batteriestand kann mit einem Befehl angesagt werden, der keine
 voreingestellte Tastenkombination hat: Dafür unter Optionen, Tastenbefehle,
 Kategorie „Messschieber“, dem Befehl „Batteriestand des Messschiebers ansagen“ eine
-Tastenkombination zuweisen. Ist der Messschieber verbunden, ist der Stand aktuell,
+Tastenkombination zuweisen. Ist der Messschieber verbunden, sagt NVDA
 zum Beispiel „Batterie des Messschiebers 96 Prozent“. Ist er getrennt, nennt NVDA
 den letzten bekannten Stand: „Messschieber getrennt, letzter bekannter
 Batteriestand 96 Prozent“.</p>
+
+<p>Dieser Stand ist nur eine grobe Schätzung, die der Messschieber aus der
+Spannung seiner Knopfzelle (CR2032) ableitet. Er schwankt von einer Ablesung zur
+nächsten (61 %, dann 100 % mit einer neuen Batterie gesehen), und Windows liest
+ihn nicht oft ab. Das beste Zeichen für eine schwache Batterie: Der Messschieber
+trennt sich immer häufiger von selbst, und das Batteriesymbol blinkt auf seiner
+Anzeige.</p>
 
 <h2>Einstellungen</h2>
 <p>NVDA-Menü, Optionen, Einstellungen, Kategorie „Messschieber“:</p>
@@ -129,7 +154,7 @@ zu &amp;, é, &quot;…). In diesem Fall die Eingabesprache auf Englisch
 umstellen (unter Windows: Windows+Leertaste).</p>
 
 <h2>Autoren und Kontakt</h2>
-<p>seb-naudet und Claude Code (Anthropic), Oktober 2026. Version 1.5.0, NVDA 2023.1 oder neuer.
+<p>seb-naudet und Claude Code (Anthropic), Oktober bis Dezember 2026. Version 1.5.1, NVDA 2023.1 oder neuer.
 Lizenz: GNU GPL Version 2. Quellcode: <a href="https://github.com/seb-naudet/igaging-caliper">https://github.com/seb-naudet/igaging-caliper</a>.
 Fragen, Rückmeldungen: <a href="mailto:binaural.bourbonnais@gmail.com">binaural.bourbonnais@gmail.com</a>.</p>
 </body>

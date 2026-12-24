@@ -30,6 +30,12 @@ device, Bluetooth, choose "Bluetooth Keyboard".</li>
 "21.99 millimeters". Nothing is typed into the active window, whether you
 are in an edit field or in browse mode on a web page.</p>
 
+<p>The unit spoken is the one selected on the caliper with the UNIT button:
+millimeters or inches. The caliper only sends the number; the add-on recognizes
+the unit by the number of decimals: two for millimeters, four for inches
+("0.8655 inches"). The UNIT button cycles through three positions: millimeters,
+inches, and a second inch display that sends the same value.</p>
+
 <h2>If the measurement does not arrive</h2>
 <ul>
 <li><strong>The caliper's display is off</strong> (ON/OFF button): the
@@ -43,7 +49,18 @@ caliper never reconnects by itself: even a one-minute break (computer Bluetooth
 turned off, sleep mode, caliper taken out of range) requires this gesture.</li>
 <li><strong>The caliper turns off or disconnects by itself</strong>: the
 battery is getting weak and needs replacing.</li>
+<li><strong>NVDA keeps saying "connected" then "disconnected"</strong>: see
+"Using the caliper with another device" below.</li>
 </ul>
+
+<h2>Using the caliper with another device</h2>
+<p>After pairing the caliper with another device (phone, other computer),
+reconnecting to the first one may go wrong: NVDA keeps saying "connected" then
+"disconnected", or measurements no longer arrive. Turn off Bluetooth on the other
+device, then hold DATA for about 5 seconds. If that is not enough, the safest way
+is to pair again: in the Windows Bluetooth settings, remove "Bluetooth Keyboard",
+then add it again. The same remedy works on a phone: "Forget This Device", then
+pair.</p>
 
 <h2>Turning off, Bluetooth and battery</h2>
 <p>The caliper does not turn off by itself. iGaging states that it stops after
@@ -69,10 +86,16 @@ needed, briefly press ORIGIN.</p>
 
 <p>The battery level can be reported by a command that has no default
 shortcut: to use it, assign a gesture in Preferences, Input gestures, "Caliper"
-category, "Report the caliper battery level". While the caliper is connected, the level
-is up to date, for example "Caliper battery 96 percent". When it is disconnected,
+category, "Report the caliper battery level". While the caliper is connected, NVDA
+says for example "Caliper battery 96 percent". When it is disconnected,
 NVDA gives the last known level: "Caliper disconnected, last known battery level
 96 percent".</p>
+
+<p>This level is only a rough estimate, made by the caliper from the voltage of
+its button cell (CR2032). It varies from one reading to the next (61% then 100%
+seen with a new battery), and Windows does not read it often. The best sign of a
+weak battery: the caliper disconnects by itself, more and more often, and the
+battery symbol flashes on its display.</p>
 
 <h2>Settings</h2>
 <p>NVDA menu, Preferences, Settings, "Caliper" category:</p>
@@ -117,7 +140,7 @@ correctly (with a French AZERTY layout, the digits become &amp;, é,
 Windows+Space).</p>
 
 <h2>Authors and contact</h2>
-<p>seb-naudet and Claude Code (Anthropic), October 2026. Version 1.5.0, NVDA 2023.1 or later.
+<p>seb-naudet and Claude Code (Anthropic), October to December 2026. Version 1.5.1, NVDA 2023.1 or later.
 License: GNU GPL version 2. Source code: <a href="https://github.com/seb-naudet/igaging-caliper">https://github.com/seb-naudet/igaging-caliper</a>.
 Questions, feedback: <a href="mailto:binaural.bourbonnais@gmail.com">binaural.bourbonnais@gmail.com</a>.</p>
 </body>

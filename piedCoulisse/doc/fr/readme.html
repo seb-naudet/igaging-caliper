@@ -30,6 +30,13 @@ appareils, Ajouter un appareil, Bluetooth, choisir « Bluetooth Keyboard ».</li
 « 21,99 millimètres ». Rien n'est tapé dans la fenêtre active, que l'on soit
 dans un champ d'édition ou en mode navigation sur une page web.</p>
 
+<p>L'unité annoncée est celle choisie sur le pied avec le bouton UNIT :
+millimètres ou pouces. Le pied n'envoie que le nombre ; l'extension reconnaît
+l'unité au nombre de décimales : deux pour les millimètres, quatre pour les
+pouces (« 0,8655 pouce »). Le bouton UNIT fait défiler trois positions :
+millimètres, pouces, et un second affichage en pouces qui envoie la même
+valeur.</p>
+
 <h2>Si la mesure n'arrive pas</h2>
 <ul>
 <li><strong>L'écran du pied est éteint</strong> (bouton ON/OFF) : le pied ne
@@ -44,7 +51,19 @@ minute (Bluetooth de l'ordinateur coupé, mise en veille, pied emporté trop
 loin) demande ce geste.</li>
 <li><strong>Le pied s'éteint ou se déconnecte tout seul</strong> : la pile
 faiblit, il faut la changer.</li>
+<li><strong>NVDA dit sans arrêt « connecté » puis « déconnecté »</strong> :
+voir ci-dessous « Utiliser le pied avec un autre appareil ».</li>
 </ul>
+
+<h2>Utiliser le pied avec un autre appareil</h2>
+<p>Après avoir appairé le pied à un autre appareil (téléphone, autre
+ordinateur), la reconnexion au premier peut mal se passer : NVDA dit sans arrêt
+« connecté » puis « déconnecté », ou les mesures n'arrivent plus. Couper le
+Bluetooth de l'autre appareil, puis maintenir DATA environ 5 secondes. Si cela
+ne suffit pas, le plus sûr est de refaire l'appairage : dans les réglages
+Bluetooth de Windows, supprimer « Bluetooth Keyboard », puis l'ajouter de
+nouveau. Le même remède vaut sur un téléphone : « Oublier cet appareil », puis
+appairer.</p>
 
 <h2>Arrêt, Bluetooth et pile</h2>
 <p>Le pied ne s'éteint pas tout seul. iGaging annonce un arrêt après
@@ -71,9 +90,15 @@ mâchoires fermées ; si besoin, appuyer brièvement sur ORIGIN.</p>
 <p>Le niveau de pile peut être annoncé par une commande, sans raccourci par
 défaut : pour l'utiliser, lui attribuer un geste dans Préférences, Gestes de
 commandes, catégorie « Pied à coulisse », « Dire le niveau de pile du pied à
-coulisse ». Pied connecté, le niveau est à jour, par exemple
+coulisse ». Pied connecté, NVDA dit par exemple
 « Pile du pied 96 pour cent ». Pied déconnecté, NVDA donne le dernier niveau
 connu : « Pied à coulisse déconnecté, dernier niveau de pile connu 96 pour cent ».</p>
+
+<p>Ce niveau n'est qu'une estimation grossière, faite par le pied d'après la
+tension de sa pile bouton (CR2032). Il varie d'une lecture à l'autre (61 %
+puis 100 % vus avec une pile neuve), et Windows ne le relit pas souvent. Le
+meilleur signe d'une pile qui faiblit : le pied se déconnecte tout seul, de
+plus en plus souvent, et le symbole de pile clignote sur son écran.</p>
 
 <h2>Réglages</h2>
 <p>Menu NVDA, Préférences, Paramètres, catégorie « Pied à coulisse » :</p>
@@ -118,7 +143,7 @@ chiffres deviennent &amp;, é, &quot;…). Basculer alors la langue de saisie
 sur l'anglais (sous Windows : Windows+Espace).</p>
 
 <h2>Auteurs et contact</h2>
-<p>seb-naudet et Claude Code (Anthropic), octobre 2026. Version 1.5.0, NVDA 2023.1 ou plus récent.
+<p>seb-naudet et Claude Code (Anthropic), octobre à décembre 2026. Version 1.5.1, NVDA 2023.1 ou plus récent.
 Licence : GNU GPL version 2. Code source : <a href="https://github.com/seb-naudet/igaging-caliper">https://github.com/seb-naudet/igaging-caliper</a>.
 Questions, remarques : <a href="mailto:binaural.bourbonnais@gmail.com">binaural.bourbonnais@gmail.com</a>.</p>
 </body>
