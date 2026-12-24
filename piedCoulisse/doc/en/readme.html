@@ -33,34 +33,32 @@ are in an edit field or in browse mode on a web page.</p>
 <p>The unit spoken is the one selected on the caliper with the UNIT button:
 millimeters or inches. The caliper only sends the number; the add-on recognizes
 the unit by the number of decimals: two for millimeters, four for inches
-("0.8655 inches"). The UNIT button cycles through three positions: millimeters,
-inches, and a second inch display that sends the same value.</p>
+("0.8655 inches"). A short press on UNIT moves to the next position; there
+are three: millimeters, decimal inches, fractional inches. In the last one, the
+display shows a rounded fraction, for example 25/64, but DATA still sends the exact
+decimal value. From inches, one or two short presses therefore lead back to
+millimeters.</p>
 
-<h2>If the measurement does not arrive</h2>
+<h2>The caliper's buttons, without seeing the display</h2>
+<p>With the jaws on the left and the display facing you, the four round buttons
+below the display are, from left to right: ON/OFF, UNIT, ABS and ORIGIN. DATA is
+on the top edge, to the right of the locking screw.</p>
 <ul>
-<li><strong>The caliper's display is off</strong> (ON/OFF button): the
-caliper no longer measures and DATA sends nothing, but it may stay connected
-over Bluetooth, so NVDA does not say "disconnected". Press ON/OFF: this button
-turns the display back on and restarts measuring. Then wait a few seconds
-before pressing DATA; iGaging recommends 10 seconds.</li>
-<li><strong>NVDA said "disconnected"</strong>: with the display on, hold DATA
-for about 5 seconds to reconnect, then wait a few seconds before measuring. The
-caliper never reconnects by itself: even a one-minute break (computer Bluetooth
-turned off, sleep mode, caliper taken out of range) requires this gesture.</li>
-<li><strong>The caliper turns off or disconnects by itself</strong>: the
-battery is getting weak and needs replacing.</li>
-<li><strong>NVDA keeps saying "connected" then "disconnected"</strong>: see
-"Using the caliper with another device" below.</li>
+<li><strong>ABS</strong> measures differences. A short press sets the zero at the
+current position: the next measurements give the difference from that position.
+For example, to compare two parts: measure the first one, briefly press ABS, then
+measure the second one; NVDA speaks the difference directly, "minus 2.28
+millimeters" if the second one is smaller. Hold ABS for about 3 seconds to go back
+to normal measuring. ABS does not add measurements together.</li>
+<li><strong>ORIGIN</strong> resets the base zero, when the caliper does not say
+zero with the jaws closed: hold it for about 3 seconds, still with the jaws
+closed. A short press does nothing. With the jaws open, all later measurements
+would be off.</li>
 </ul>
-
-<h2>Using the caliper with another device</h2>
-<p>After pairing the caliper with another device (phone, other computer),
-reconnecting to the first one may go wrong: NVDA keeps saying "connected" then
-"disconnected", or measurements no longer arrive. Turn off Bluetooth on the other
-device, then hold DATA for about 5 seconds. If that is not enough, the safest way
-is to pair again: in the Windows Bluetooth settings, remove "Bluetooth Keyboard",
-then add it again. The same remedy works on a phone: "Forget This Device", then
-pair.</p>
+<p>ABS and ORIGIN are side by side. Make long presses with the jaws closed: mixing
+up the two buttons then does no harm.</p>
+<p>To know which state the caliper is in: close the jaws and press DATA. "Zero"
+means normal measuring; any other value means that the zero was set elsewhere.</p>
 
 <h2>Turning off, Bluetooth and battery</h2>
 <p>The caliper does not turn off by itself. iGaging states that it stops after
@@ -69,8 +67,8 @@ measurements are still sent after 2 hours without touching it: as long as it
 stays connected, it stays ready. This 5-minute stop probably only applies to
 Bluetooth when no device takes the connection: if NVDA does not say
 "connected" within a few minutes, hold DATA again for about 5 seconds.
-Spontaneous shutdowns or disconnections only appear when the battery gets
-weak.</p>
+If it often disconnects by itself, see
+<a href="#troubleshooting">Troubleshooting</a>.</p>
 
 <p>To turn it off completely and save the battery:</p>
 <ol>
@@ -78,11 +76,12 @@ weak.</p>
 <li>Briefly press DATA: no measurement should be spoken, which confirms that
 the caliper is off.</li>
 <li>Hold DATA for about 5 seconds: Bluetooth turns off and NVDA says "Caliper
-disconnected".</li>
+disconnected". If "connected" follows right away, see
+<a href="#troubleshooting">Troubleshooting</a>.</li>
 </ol>
 <p>To start again: press ON/OFF, then hold DATA for about 5 seconds to
 reconnect. After changing the battery, check the zero with the jaws closed; if
-needed, briefly press ORIGIN.</p>
+needed, hold ORIGIN for about 3 seconds, still with the jaws closed.</p>
 
 <p>The battery level can be reported by a command that has no default
 shortcut: to use it, assign a gesture in Preferences, Input gestures, "Caliper"
@@ -91,11 +90,51 @@ says for example "Caliper battery 96 percent". When it is disconnected,
 NVDA gives the last known level: "Caliper disconnected, last known battery level
 96 percent".</p>
 
-<p>This level is only a rough estimate, made by the caliper from the voltage of
-its button cell (CR2032). It varies from one reading to the next (61% then 100%
-seen with a new battery), and Windows does not read it often. The best sign of a
-weak battery: the caliper disconnects by itself, more and more often, and the
-battery symbol flashes on its display.</p>
+<p>This level is not reliable: see <a href="#troubleshooting">Troubleshooting</a>.</p>
+
+<h2 id="troubleshooting">Troubleshooting</h2>
+
+<h3>The measurement does not arrive</h3>
+<ul>
+<li><strong>The caliper's display is off</strong> (ON/OFF button): the
+caliper no longer measures and DATA sends nothing, but it may stay connected
+over Bluetooth, so NVDA does not say "disconnected". Press ON/OFF: this button
+turns the display back on and restarts measuring. Then wait a few seconds
+before pressing DATA; iGaging recommends 10 seconds.</li>
+<li><strong>NVDA said "disconnected"</strong>: with the display on, hold DATA
+for about 5 seconds to reconnect, then wait a few seconds before measuring. The
+caliper sometimes comes back by itself within a few seconds, but not after a
+longer break, even just one minute (computer Bluetooth turned off, sleep mode,
+caliper taken out of range).</li>
+</ul>
+
+<h3>Unstable connection after using another device</h3>
+<p>After pairing the caliper with another device (phone, other computer),
+reconnecting to the first one may go wrong: NVDA keeps saying "connected" then
+"disconnected", or measurements no longer arrive. Turn off Bluetooth on the other
+device, then hold DATA for about 5 seconds. If that is not enough, the safest way
+is to pair again: in the Windows Bluetooth settings, remove "Bluetooth Keyboard",
+then add it again. The same remedy works on a phone: "Forget This Device", then
+pair.</p>
+
+<h3>"Connected" right after turning the caliper off</h3>
+<p>Holding DATA ends the connection, but it is also how the caliper connects. The
+computer therefore sometimes takes it back at once: NVDA says "disconnected",
+then "connected" a few seconds later. This is harmless. The last announcement is
+the right one: if it is "connected", the caliper's Bluetooth is still on. Hold
+DATA again for about 5 seconds, until "disconnected" is no longer followed by
+"connected".</p>
+
+<h3>The caliper disconnects or turns off by itself</h3>
+<p>A single break, after which the caliper comes right back, is harmless. If it
+turns off by itself, or keeps disconnecting when no other device is involved (see
+above), the battery is probably worn out: replace it (CR2032), even if the
+reported level looks good.</p>
+<p>That level is not reliable. It is a rough estimate, made by the caliper from
+the voltage of its button cell: it varies from one reading to the next (61% then
+100% seen with a new battery), and Windows does not read it often. The best signs
+of a weak battery: the caliper disconnects by itself, more and more often, and
+the battery symbol flashes on its display.</p>
 
 <h2>Settings</h2>
 <p>NVDA menu, Preferences, Settings, "Caliper" category:</p>

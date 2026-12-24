@@ -25,13 +25,23 @@ open it (press Enter on it in File Explorer), confirm, then restart NVDA.
 Pair the caliper in Windows: Settings, Bluetooth & devices, Add device,
 Bluetooth, choose "Bluetooth Keyboard".
 
-## Using the caliper with another device
+## Troubleshooting
 
-After pairing the caliper with another device (phone, other computer),
-reconnecting to the first one may go wrong: NVDA keeps saying "connected" then
-"disconnected", or measurements no longer arrive. Turn off Bluetooth on the
-other device, then hold DATA for about 5 seconds. If that is not enough, remove
-"Bluetooth Keyboard" from the Bluetooth settings, then pair it again.
+- **Unstable connection after using another device** (phone, other computer):
+  NVDA keeps saying "connected" then "disconnected", or measurements no longer
+  arrive. Turn off Bluetooth on the other device, then hold DATA for about
+  5 seconds. If that is not enough, remove "Bluetooth Keyboard" from the
+  Bluetooth settings, then pair it again.
+- **"Connected" right after turning the caliper off**: holding DATA ends the
+  connection, but it is also how the caliper connects, so the computer
+  sometimes takes it back at once. This is harmless. If the last announcement
+  is "connected", hold DATA again for about 5 seconds.
+- **The caliper disconnects or turns off by itself**: a single break is
+  harmless. If it keeps happening, the battery (CR2032) is probably worn out:
+  replace it, even if the reported level looks good.
+- **The battery level is not reliable**: it is a rough estimate made by the
+  caliper, and it varies from one reading to the next (61% then 100% seen with
+  a new battery).
 
 ## Going back to keyboard mode
 
